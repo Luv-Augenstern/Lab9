@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Read Books List</title>
+    <style>
+        body {
+            background-color: #eef2f5;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .book-item {
+            border-bottom: 1px solid #ddd;
+            padding: 8px 0;
+        }
+        .author {
+            font-weight: bold;
+        }
+        .book-name {
+            font-style: italic;
+            color: #2980b9;
+        }
+        .clear-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .clear-btn:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📚 Read Books List</h1>
+
+    <!-- Add form -->
+    <form method="POST">
+        <input type="text" name="author" placeholder="Author" required>
+        <input type="text" name="name" placeholder="Book Title" required>
+        <button type="submit">Add Book</button>
+    </form>
+
+    <!-- Display books -->
+    <h3>My Reading Records</h3>
+    {% if books %}
+        {% for book in books %}
+        <div class="book-item">
+            <span class="author">{{ book.author }}</span>
+            <span class="book-name">{{ book.name }}</span>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No books yet. Add one!</p>
+    {% endif %}
+
+    <!-- Clear button -->
+    <form action="/clear" method="get" onsubmit="return confirm('Are you sure you want to delete ALL books?');">
+        <button type="submit" class="clear-btn">Clear All Records</button>
+    </form>
+</div>
+</body>
+</html>
